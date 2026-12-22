@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>느린탱크</title>
+<meta name="description" content="가게 안 탱크에서 빚은 맥주를 그 자리에서 따르는 양조장, 느린탱크입니다.">
+<meta name="theme-color" content="#2a0914">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sunflower:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// 3D를 그릴 수 있고 데이터 절약을 켜지 않은 기기에서만 3D를 쓴다. 나머지는 사진을 보여준다.
+try { if (document.createElement('canvas').getContext('webgl2') && !(navigator.connection && navigator.connection.saveData)) document.documentElement.classList.add('d3'); } catch (e) {}
+</script>
+</head>
+<body>
+<!-- 소식 가운데 상태가 "맨 위"인 글의 제목이 여기 나옵니다. -->
+<a class="notice" id="notice" href="#news" hidden></a>
+<div class="hall">
+<header><div class="w"><a class="logo" href="#top">느린탱크</a><nav aria-label="주요 메뉴"><a href="#menu">맥주와 안주</a><a href="#tour">구경</a><a href="#news">소식</a><a href="#ask">예약</a></nav></div></header>
+<main id="top">
+
+<!-- 첫 화면: 맥주 이름과 설명은 엑셀 파일의 사진 번호 1~6을 따라갑니다. 잔 모양과 색은 src/scene.src.js 의 BEERS 에 있습니다. -->
+<div class="stage">
+  <div class="view"><img src="hall.jpg" alt="탱크와 구리 솥이 보이는 양조장. 앞 탁자에 맥주 한 잔과 맥아, 홉이 놓여 있다"><canvas id="cv" role="img" aria-label="양조장 안의 3D 장면. 고른 맥주가 잔에 따라지고 옆에 재료가 놓입니다. 끌어서 둘러볼 수 있습니다"></canvas></div>
+  <div class="w over"><h1><span>탱크에서 잔까지</span> <span>여덟 걸음</span></h1>
+    <div class="now" aria-live="polite"><h3 id="nm">필스너</h3><p id="tx"></p><dl><div><dt>도수</dt><dd id="ab"></dd></div><div><dt>쓴맛</dt><dd class="dots" id="bt"></dd></div><div><dt>바디감</dt><dd class="dots" id="bd"></dd></div></dl></div>
+  </div>
+</div>
+<div class="taps"><div class="w" id="taps" role="group" aria-label="맥주 고르기"></div></div>
+</main></div>
+
+<section class="w info"><dl><div><dt>여는 시간</dt><dd>오후 4시부터 11시</dd></div><div><dt>쉬는 날</dt><dd>월요일</dd></div><div><dt>주소</dt><dd>예시시 창고길 40</dd></div><div><dt>전화</dt><dd>000-000-0000</dd></div></dl><p><b>19세 미만에게는 술을 팔지 않습니다.</b> 어려 보이시면 누구에게나 신분증을 여쭙니다.</p></section>
+
+<!-- 맥주와 안주: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. 없을 때만 여기 적힌 것이 나옵니다. -->
+<section class="w menu" id="menu"><h2>오늘 걸린 맥주</h2><ul class="beers" id="beers">
+  <li data-n="1"><b>밀맥주</b><span class="d">4.8%, 400mL. 밀을 절반 넣어 뿌옇고 부드럽습니다. 오렌지 껍질을 조금 넣었습니다.</span><span class="p">8,500원</span></li>
+  <li data-n="2"><b>필스너</b><span class="d">4.9%, 400mL. 맑고 가볍습니다. 끝에 풀 내음이 남습니다.</span><span class="p">8,000원</span></li>
+  <li data-n="3"><b>페일 에일</b><span class="d">5.4%, 330mL. 홉을 두 번 넣어 귤껍질 같은 향이 납니다.</span><span class="p">9,000원</span></li>
+  <li data-n="4"><b>레드 에일</b><span class="d">5.6%, 400mL. 볶은 맥아에서 캐러멜 맛이 납니다.</span><span class="p">9,000원</span></li>
+  <li data-n="5"><b>스타우트</b><span class="d">5.9%, 400mL. 까맣게 볶은 보리로 커피처럼 씁쓸합니다.</span><span class="p">9,500원</span></li>
+</ul><div class="side" id="side"><div><h3>안주</h3><ul><li><b>굽는 프레첼</b><span class="d">굵은소금과 겨자. 주문하면 8분 걸립니다.</span><span class="p">7,000원</span></li><li><b>소시지 두 가지</b><span class="d">돼지고기 국내산. 양배추절임이 함께 나옵니다.</span><span class="p">19,000원</span></li><li><b>감자튀김</b><span class="d">껍질째 두툼하게 썹니다. 감자 국내산.</span><span class="p">11,000원</span></li></ul></div><div><h3>술이 아닌 것</h3><ul><li data-n="6"><b>홉 탄산수</b><span class="d">0.0%, 400mL. 홉과 레몬만 우렸습니다. 운전하시는 분께 드립니다.</span><span class="p">5,000원</span></li></ul></div></div>
+<p class="fine">맥주에는 보리가, 밀맥주에는 밀이 들어 있습니다. 프레첼에는 밀과 우유가 들어갑니다. 못 드시는 것이 있으면 주문하실 때 알려주세요.</p></section>
+
+<!-- 기다린 날: --a 는 발효, --b 는 숙성 날수입니다. 맥주를 바꾸면 여기도 고치세요. -->
+<section class="wait"><div class="w"><div><h2>탱크에서 기다린 날</h2><p>끓인 날부터 따르는 날까지입니다. 필스너는 낮은 온도에서 오래 익혀 가장 늦습니다. 다 익기 전에는 탭에 걸지 않습니다.</p><p class="key"><span>발효</span><span>숙성</span></p></div><ol><li><b>밀맥주</b><i style="--a:7;--b:11"><em></em><em></em></i><span>18일</span></li><li><b>필스너</b><i style="--a:10;--b:32"><em></em><em></em></i><span>42일</span></li><li><b>페일 에일</b><i style="--a:7;--b:14"><em></em><em></em></i><span>21일</span></li><li><b>레드 에일</b><i style="--a:7;--b:17"><em></em><em></em></i><span>24일</span></li><li><b>스타우트</b><i style="--a:8;--b:20"><em></em><em></em></i><span>28일</span></li></ol></div></section>
+
+<section class="w tour" id="tour"><h2>양조장 구경</h2><div class="cols">
+  <div><h3>토요일 오후 3시, 30분</h3><p>양조사가 솥과 탱크를 보여드리고 맥아와 홉을 만져 보게 해드립니다. 한 번에 여덟 분까지, 돈은 받지 않습니다.</p><p>바닥이 젖어 있으니 굽 낮은 신발을 신고 오세요.</p><button class="b" type="button" data-kind="양조장 구경">구경 신청하기</button></div>
+  <div><h3>여럿이 오실 때</h3><p>긴 탁자 하나에 열두 분이 앉습니다. 열 분이 넘으면 사흘 전에 알려주세요. 케이크는 가져오셔도 됩니다.</p><p>평일에는 가게 전체를 빌리실 수 있습니다. 서른 분부터입니다.</p><button class="b" type="button" data-kind="단체 예약">단체 예약 문의하기</button></div>
+</div></section>
+
+<section class="w faq"><h2>자주 묻는 것</h2><div>
+  <details><summary>아이와 함께 가도 되나요?</summary><p>저녁 7시까지는 보호자와 함께 오실 수 있습니다. 아이에게는 술을 드리지 않고, 한 모금 맛보는 것도 안 됩니다.</p></details>
+  <details><summary>차를 가져가도 되나요?</summary><p>건물 뒤에 여섯 대를 댈 수 있습니다. 한 잔이라도 드셨으면 운전하실 수 없습니다. 차는 다음 날 낮 12시까지 두셔도 됩니다.</p></details>
+  <details><summary>맥주를 사 갈 수 있나요?</summary><p>탭에 걸린 맥주를 캔에 담아 드립니다. 신분증을 확인하고 가게에서만 팝니다. 택배로는 보내지 않습니다.</p></details>
+  <details><summary>개를 데려가도 되나요?</summary><p>창가 자리에 줄을 묶고 앉으실 수 있습니다. 가게에 사는 개 보리가 있으니 다른 개를 무서워하면 미리 알려주세요.</p></details>
+</div></section>
+
+<!-- 소식: private/menu-news.xlsx 가 있으면 그 내용으로 바뀝니다. details 한 덩어리가 글 하나입니다. -->
+<section class="news" id="news"><div class="w two"><h2>소식</h2><div>
+  <details><summary>12월 26일 토요일은 구경이 없습니다<span>12월 20일</span></summary><p>솥을 청소하는 날입니다. 가게는 오후 4시에 그대로 엽니다.</p></details>
+  <details><summary>스타우트가 돌아왔습니다<span>12월 12일</span></summary><p>겨울에만 빚습니다. 탱크 하나가 비면 올해는 끝입니다.</p></details>
+</div></div></section>
+
+<!-- 문의: 보내는 일은 contact.php 가 합니다. -->
+<section class="ask" id="ask"><div class="w">
+  <div><h2>예약과 문의</h2><p>자리를 확인하고 전화드립니다. 통화가 끝나야 예약이 됩니다.</p><p>예약하신 분 가운데 19세 미만이 있으면 함께 적어 주세요.</p></div>
+  <div>
+    <form id="form" method="post" action="contact.php">
+      <label class="wide">이름<input name="name" maxlength="40" autocomplete="name" required></label>
+      <label>전화번호<input type="tel" name="phone" maxlength="20" autocomplete="tel" inputmode="tel" required></label>
+      <label>메일 주소 (메일로 답을 받을 때만)<input type="email" name="email" maxlength="100" autocomplete="email" inputmode="email"></label>
+      <label class="wide">무엇을 도와드릴까요?<select name="kind"><option>자리 예약</option><option>단체 예약</option><option>양조장 구경</option><option>그 밖의 문의</option></select></label>
+      <label class="wide">내용<textarea name="message" maxlength="3000" placeholder="날짜와 시간, 인원을 적어 주세요" required></textarea></label>
+      <div class="trap" aria-hidden="true"><label>비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="token">
+      <!-- 받는 항목, 이유, 보관 기간은 동의를 받을 때 꼭 알려야 하는 내용입니다. 기간은 실제에 맞게 고치세요. -->
+      <label class="agree wide"><input type="checkbox" name="agree" value="1" required><span>답변을 위해 이름, 전화번호, 메일 주소(적은 경우), 문의 내용을 받고 답변 뒤 3개월 안에 지우는 데 동의합니다.</span></label>
+      <p class="say bad wide" id="say" role="alert" hidden></p>
+      <button class="b wide" type="submit">보내기</button>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>문의가 접수됐습니다.<br>문의 번호는 <span id="number"></span>번입니다.</h3><p>적어주신 전화번호나 메일로 답을 드립니다. 답이 없으면 이 번호를 전화로 알려주세요.</p><button class="b" id="again" type="button">다른 문의 쓰기</button></div>
+  </div>
+</div></section>
+<footer><div class="w"><p>지나친 음주는 건강을 해칩니다. 임신 중 음주는 태아에게 해롭고, 음주운전은 목숨을 빼앗습니다.</p><p>느린탱크는 홈페이지 예시를 위한 가상의 양조장입니다. 가격과 날수도 예시입니다.</p></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
